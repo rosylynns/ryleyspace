@@ -1,31 +1,84 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>RyleySpace</title>
+<title>RyleySpace™</title>
 
 <style>
 
-body{
-    margin:0;
-    font-family:Verdana,Arial,sans-serif;
-    background:#d8dfea;
+*{
+    box-sizing:border-box;
 }
 
-/* LOGIN */
+body{
+    margin:0;
+    font-family:Verdana, Arial, sans-serif;
 
-#login{
-    min-height:100vh;
+    background:#cfe7cf;
+
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(white 1px, transparent 1px);
+
+    background-size:50px 50px, 100px 100px;
+    background-position:0 0, 25px 25px;
+}
+
+.top-bar{
+    background:#4f704f;
+    color:white;
+    border-bottom:3px solid #375037;
+}
+
+.top-bar-content{
+    max-width:1000px;
+    margin:auto;
+    padding:12px;
     display:flex;
-    justify-content:center;
+    justify-content:space-between;
     align-items:center;
 }
 
-.login-box{
-    width:400px;
+.site-logo{
+    font-size:34px;
+    font-weight:bold;
+}
+
+.site-tagline{
+    font-size:12px;
+}
+
+.login-container{
+    max-width:1000px;
+    margin:30px auto;
+    padding:15px;
+
+    display:grid;
+    grid-template-columns:1fr 350px;
+    gap:20px;
+}
+
+.welcome-panel{
+    background:white;
+    border:1px solid #9ab29a;
+    padding:20px;
+}
+
+.welcome-panel h1{
+    margin-top:0;
+    color:#4f704f;
+}
+
+.why-join{
+    margin-top:20px;
+    padding:15px;
+    background:#f5f5f5;
+    border:1px solid #ddd;
+}
+
+.login-panel{
     background:white;
     border:1px solid #4f704f;
 }
@@ -38,28 +91,45 @@ body{
 }
 
 .login-content{
-    padding:20px;
+    padding:15px;
 }
 
-.login-content h2{
-    margin-top:0;
+label{
+    display:block;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:5px;
 }
 
 input{
     width:100%;
-    padding:8px;
-    margin-top:5px;
-    margin-bottom:10px;
-    box-sizing:border-box;
+    padding:10px;
+    margin-bottom:15px;
 }
 
 button{
     width:100%;
-    padding:10px;
-    background:#4f704f;
+    padding:12px;
     border:none;
+    background:#4f704f;
     color:white;
     cursor:pointer;
+}
+
+button:hover{
+    background:#5f875f;
+}
+
+.signup-text{
+    text-align:center;
+    font-size:12px;
+}
+
+.site-stats{
+    border-top:1px solid #ddd;
+    padding:15px;
+    font-size:12px;
+    color:#666;
 }
 
 #message{
@@ -72,455 +142,1289 @@ button{
     margin-top:10px;
 }
 
-/* PROFILE */
+#birthday-overlay{
+    display:none;
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.45);
+
+    justify-content:center;
+    align-items:center;
+}
+
+.birthday-popup{
+    background:white;
+    border:4px solid #4f704f;
+    padding:30px;
+    text-align:center;
+    font-size:24px;
+    font-weight:bold;
+}
 
 #profile{
     display:none;
 }
 
-.topbar{
+@media(max-width:768px){
+
+    .login-container{
+        grid-template-columns:1fr;
+    }
+
+    .top-bar-content{
+        flex-direction:column;
+        text-align:center;
+        gap:5px;
+    }
+
+}
+.myspace-header{
     background:#4f704f;
     color:white;
-    padding:8px;
-    font-size:12px;
-    font-weight:bold;
+    border-bottom:4px solid #375037;
 }
 
-.page{
+.header-inner{
     max-width:1000px;
     margin:auto;
 }
 
-.header{
-    background:white;
-    padding:20px;
-    border-bottom:1px solid #ccc;
+.header-top{
+    padding:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
 }
 
-.layout{
+.header-logo{
+    font-size:32px;
+    font-weight:bold;
+}
+
+.header-tagline{
+    font-size:11px;
+}
+
+.search-bar{
+    display:flex;
+    gap:5px;
+    margin-top:8px;
+}
+
+.search-bar input{
+    width:220px;
+    padding:6px;
+    margin:0;
+}
+
+.search-bar button{
+    width:auto;
+    padding:6px 12px;
+}
+
+.nav-bar{
+    background:#375037;
+    padding:10px;
+}
+
+.nav-bar a{
+    color:white;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:bold;
+    margin-right:15px;
+}
+
+.nav-bar a:hover{
+    text-decoration:underline;
+}
+.profile-hero{
+    max-width:1000px;
+    margin:20px auto;
+    background:white;
+    border:1px solid #9ab29a;
+}
+
+.profile-hero-header{
+    background:#668866;
+    color:white;
+    padding:10px;
+    font-weight:bold;
+}
+
+.profile-hero-body{
+    display:flex;
+    gap:20px;
+    padding:20px;
+}
+
+.profile-photo{
+    width:250px;
+    min-height:250px;
+    background:#ececec;
+    border:3px solid #ddd;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.profile-info{
+    flex:1;
+}
+
+.profile-table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+.profile-table td{
+    border:1px solid #ddd;
+    padding:8px;
+}
+
+.profile-table td:first-child{
+    background:#f5f5f5;
+    width:180px;
+    font-weight:bold;
+}
+
+@media(max-width:768px){
+
+    .profile-hero-body{
+        flex-direction:column;
+    }
+
+    .profile-photo{
+        width:100%;
+    }
+
+}
+.bulletin-box{
+    max-width:1000px;
+    margin:20px auto;
+    background:white;
+    border:1px solid #9ab29a;
+}
+
+.bulletin-header{
+    background:#668866;
+    color:white;
+    padding:10px;
+    font-weight:bold;
+}
+
+.bulletin-body{
+    padding:20px;
+    line-height:1.6;
+}
+.profile-columns{
+    max-width:1000px;
+    margin:20px auto;
+
     display:grid;
     grid-template-columns:300px 1fr;
-    gap:15px;
-    padding:15px;
+
+    gap:20px;
 }
 
-.box{
+.left-column,
+.right-column{
+    min-width:0;
+}
+
+@media(max-width:768px){
+
+    .profile-columns{
+        grid-template-columns:1fr;
+    }
+
+}
+.profile-box{
     background:white;
-    border:1px solid #999;
+    border:1px solid #9ab29a;
     margin-bottom:15px;
 }
 
-.box-header{
-    background:#d8e7d0;
+.profile-box-header{
+    background:#668866;
+    color:white;
     padding:8px;
     font-weight:bold;
 }
 
-.box-body{
+.profile-box-body{
     padding:10px;
+    line-height:1.6;
 }
-
-.scribble{
-    color:#4f704f;
-    font-style:italic;
-}
-
-.friends{
+.friend-grid{
     display:grid;
     grid-template-columns:repeat(2,1fr);
     gap:10px;
 }
 
-.friend{
-    background:#f5f5f5;
-    padding:10px;
+.friend-card{
+    text-align:center;
     border:1px solid #ddd;
+    background:#f5f5f5;
+    padding:15px;
+    font-size:12px;
+}
+#cakeArea{
+    text-align:center;
 }
 
-@media(max-width:768px){
-
-.layout{
-    grid-template-columns:1fr;
+#candles{
+    font-size:28px;
 }
 
+#cake{
+    font-size:80px;
+    margin:10px 0;
+}
+.friend-card{
+    cursor:pointer;
 }
 
+.friend-card:hover{
+    background:#eef5ee;
+}
+
+.friend-profile-viewer{
+    margin-top:15px;
+    padding:15px;
+    border:1px solid #ddd;
+    background:#fafafa;
+}
 </style>
-
 </head>
-
 <body>
-
-<!-- LOGIN -->
 
 <div id="login">
 
-<div class="login-box">
+    <div class="top-bar">
 
-<div class="login-header">
-Member Login
+        <div class="top-bar-content">
+
+            <div class="site-logo">
+                RyleySpace™
+            </div>
+
+            <div class="site-tagline">
+                a place for friends
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="login-container">
+
+        <div class="welcome-panel">
+
+            <h1>Welcome to RyleySpace™</h1>
+
+            <p>
+                Connect with friends.
+                <br><br>
+                Share music.
+                <br><br>
+                Celebrate birthdays.
+                <br><br>
+                Join the Train Department.
+            </p>
+
+            <div class="why-join">
+
+                <h3>Why Join?</h3>
+
+                <ul>
+                    <li>Follow birthday updates</li>
+                    <li>Earn cabbage points</li>
+                    <li>Connect with Top Friends</li>
+                    <li>Have girlfriend time</li>
+                    <li>Turn 19!!</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="login-panel">
+
+            <div class="login-header">
+                Sign In or Sign Up
+            </div>
+
+            <div class="login-content">
+
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    value="ryleyezra12!"
+                    readonly>
+
+                <label>Password</label>
+
+                <input
+                    id="password"
+                    type="password">
+
+                <button onclick="login()">
+                    Sign In
+                </button>
+
+                <p class="signup-text">
+                    Not a member yet?
+                    <a href="#">Sign Up</a>
+                </p>
+
+                <p id="message"></p>
+
+                <div id="hint">
+                    💡 widowdusk + taylor swift
+                </div>
+
+            </div>
+
+            <div class="site-stats">
+
+                Member #00000019
+
+                <br><br>
+
+                Currently Online:
+                19 users
+
+                <br><br>
+
+                Best Viewed In:
+                Internet Explorer 7
+
+                <br>
+
+                1024x768
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
 
-<div class="login-content">
+<div id="birthday-overlay">
 
-<h2>RyleySpace</h2>
+    <div class="birthday-popup">
 
-<p>2007 Internet Edition</p>
+        🎂 ALERT!
 
-<p style="font-size:12px;color:#666;">
-Member Login
-</p>
+        <br><br>
 
-<label>Username</label>
+        HAPPY 19 RAHHHHHH
 
-<input
-type="text"
-value="ryleyezras!"
-readonly>
+    </div>
 
-<label>Password</label>
+</div>
 
-<input
-id="password"
-type="password"
-placeholder="Password">
+<div id="profile">
 
-<button onclick="login()">
-Sign In
+   <div class="myspace-header">
+
+    <div class="header-inner">
+
+        <div class="header-top">
+
+            <div>
+
+                <div class="header-logo">
+                    RyleySpace™
+                </div>
+
+                <div class="header-tagline">
+                    a place for friends
+                </div>
+
+            </div>
+
+            <div class="search-bar">
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Search Profile">
+
+                <button onclick="searchPage()">
+                    Search
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="nav-bar">
+
+            <a href="#about">About</a>
+
+            <a href="#friends">Friends</a>
+
+            <a href="#music">Music</a>
+
+            <a href="#guestbook">Guestbook</a>
+
+            <a href="#birthday">Birthday</a>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="profile-hero" id="about">
+
+    <div class="profile-hero-header">
+
+        ★ RYLEY ★
+
+    </div>
+
+    <div class="profile-hero-body">
+
+        <div class="profile-photo">
+
+            PHOTO COMING SOON
+
+        </div>
+
+        <div class="profile-info">
+
+            <h1>★ RYLEY ★</h1>
+
+            <p>
+
+                🟢 Online
+
+                <br><br>
+
+                nineteen • birthday boy • train enthusiast
+
+            </p>
+
+            <table class="profile-table">
+
+                <tr>
+                    <td>Birthday</td>
+                    <td>December 12</td>
+                </tr>
+
+                <tr>
+                    <td>Relationship</td>
+                    <td>💝 with rosylynn</td>
+                </tr>
+
+                <tr>
+                    <td>Location</td>
+                    <td>the kennel</td>
+                </tr>
+
+                <tr>
+                    <td>Listening To</td>
+                    <td>something veryyy loud and screamy</td>
+                </tr>
+
+                <tr>
+                    <td>Member Since</td>
+                    <td>December 2007</td>
+                </tr>
+
+                <tr>
+                    <td>Profile Views</td>
+                    <td>19</td>
+                </tr>
+
+            </table>
+
+            <br>
+
+            <strong>Status:</strong>
+
+            <br><br>
+
+            this will be the BEST year yet
+
+        </div>
+
+    </div>
+<div class="bulletin-box" id="birthday">
+
+    <div class="bulletin-header">
+
+        Latest Bulletin
+
+    </div>
+
+    <div class="bulletin-body">
+
+        <strong>12/12/2007</strong>
+
+        <br><br>
+
+        blah blah it my birthday and im john anti funnn 
+
+        <br><br>
+
+        current objectives:
+
+        <br><br>
+
+        ✅ cake
+
+        <br>
+
+        ✅ movie night
+
+        <br>
+
+        ✅ girlfriend time
+
+           </div>
+<div class="profile-columns">
+
+    <div class="left-column">
+
+        <div class="profile-box">
+
+    <div class="profile-box-header">
+
+        Contacting Ryley
+
+    </div>
+
+    <div class="profile-box-body">
+
+        ✉️ Send Message
+
+        <br><br>
+
+        ➕ Add Friend
+
+        <br><br>
+
+        ❤️ Add To Favorites
+
+        <br><br>
+
+        🚂 Recommend To Friends
+
+        <br><br>
+
+        🎂 Send Birthday Wishes
+
+    </div>
+
+</div>
+<div class="profile-box" id="friends">
+
+    <div class="profile-box-header">
+
+        Interests
+
+    </div>
+
+    <div class="profile-box-body">
+
+        <strong>General</strong>
+
+        <br><br>
+
+        🚂 trains
+
+        <br>
+
+        🎂 birthdays
+
+        <br>
+
+        💝 rosylynn
+
+        <br>
+
+        🎬 movie nights
+
+        <br>
+
+        🟢 being nineteen
+
+        <br><br>
+
+        <strong>Music</strong>
+
+        <br><br>
+
+        🥁 drumming
+
+        <br>
+
+        🎵 writing music
+
+        <br>
+
+        🎧 listening to music..
+
+    </div>
+
+</div>
+<div class="profile-box" id="music">
+
+    <div class="profile-box-header">
+
+        Favorite Music
+
+    </div>
+
+    <div class="profile-box-body">
+
+        🎵 widowdusk
+
+        <br><br>
+
+        🎵 Taylor Swift
+
+        <br><br>
+
+        🎵 yuno miles
+
+        <br><br>
+
+        🎵 "ryley the hunger games hater" (diss dropping sooo)
+
+        <br><br>
+
+        <strong>Currently Playing:</strong>
+
+        <br><br>
+
+        on my phone! 🎂
+
+    </div>
+
+</div>
+<div class="profile-box">
+
+    <div class="profile-box-header">
+
+        Who I'd Like To Meet
+
+    </div>
+
+    <div class="profile-box-body">
+
+        🚂 chris van allsburg
+
+        <br><br>
+
+        🥁 kurt zoebelein
+
+        <br><br>
+
+        🐾 panache
+
+        <br><br>
+
+     
+
+      💚 me
+
+    </div>
+
+</div>
+    </div>
+
+    <div class="right-column">
+
+       <div class="profile-box" id="friends">
+
+    <div class="profile-box-header">
+
+        Ryley's Top Friends
+
+    </div>
+<div id="friendProfile">
+
+Select a friend.
+
+</div>
+
+    <div class="profile-box-body">
+<div class="friend-grid">
+
+    <div class="friend-card" onclick="showFriend('rosy')">
+
+        ִֶָ𓂃 ࣪˖ ִֶָ🐇་༘࿐
+
+        <br><br>
+
+        rosylynn
+
+    </div>
+
+    <div class="friend-card" onclick="showFriend('hero')">
+
+        ｡°🚂🎫༄｡°
+
+        <br><br>
+
+        herokid
+
+    </div>
+
+    <div class="friend-card" onclick="showFriend('bluey')">
+
+        ⋆🐾⋆ ˚.🦴 ᵎᵎ
+
+        <br><br>
+
+        BlueyH
+
+    </div>
+
+    <div class="friend-card" onclick="showFriend('committee')">
+
+        🎂²⁰⁰⁷❶❾
+
+        <br><br>
+
+        Birthday Committee
+
+    </div>
+
+</div>
+<div id="friendProfile" class="friend-profile-viewer">
+
+    <h3>💚 Top Friends Blog Viewer</h3>
+
+    <p>
+        Click a friend above to view their latest blog post.
+    </p>
+
+</div>
+        </div>
+<div class="profile-box" id="guestbook">
+
+    <div class="profile-box-header">
+
+        Latest Comments
+
+    </div>
+
+    <div class="profile-box-body">
+
+        <strong> ִֶָ𓂃 ࣪˖ ִֶָ🐇་༘࿐ rosylynn</strong>
+
+        <br>
+
+        i lava you!!
+
+        <br><br>
+
+        <strong> ｡°🚂🎫༄｡° herokid</strong>
+
+        <br>
+
+        the bell still rings!
+
+        <br><br>
+
+        <strong>⋆🐾⋆ ˚.🦴 ᵎᵎ BlueyH</strong>
+
+        <br>
+
+        you're not just turning 19, you're turning awesome!
+
+        <br><br>
+
+        <strong>𓊆ྀི❤︎𓊇ྀི birthday fairy</strong>
+
+        <br>
+
+        Mwah! make a million wishes today! 
+
+    </div>
+
+</div>
+<div class="profile-box">
+
+    <div class="profile-box-header">
+
+        Latest Blog Entry
+
+    </div>
+
+    <div class="profile-box-body">
+
+        <strong>12/12/2007</strong>
+
+        <br><br>
+
+        Subject:
+
+        <br><br>
+
+        "nineteen?!?!"
+
+        <br><br>
+
+        "can't believe i'm already nineteen."
+
+                12/12 birthday.
+
+    </div>
+<button onclick="reasonGenerator()">
+Why Is Ryley Awesome?
 </button>
 
-<p id="message"></p>
-
-<div id="hint">
-💡 widowdusk + taylor swift
-</div>
+<div id="reasonBox"></div>
 
 </div>
 
-</div>
+<div class="profile-box">
+
+    <div class="profile-box-header">
+
+        Birthday Statistics
+
+    </div>
+
+    <div class="profile-box-body">
+
+        Age:
+        19
+
+        <br><br>
+
+        Birthday Happiness:
+        ██████████
+
+        <br><br>
+
+        Train Appreciation:
+        ██████████
+
+    </div>
 
 </div>
+    </div>
+<div class="profile-box" id="music">
 
-<!-- PROFILE -->
+    <div class="profile-box-header">
 
-<div id="profile">
+        Birthday Playlist
 
-<div class="topbar">
-RyleySpace.com
-</div>
+    </div>
 
-<div class="page">
+    <div class="profile-box-body">
 
-<div class="header">
+        <strong>🎵 official birthday playlist 2026 🎵</strong>
 
-<h1>★ Ryley ★</h1>
+        <br><br>
 
-<p>
-Mood: happens.<br>
-Status: Online<br>
-Last Login: Today
-</p>
+        Currently powering:
 
-</div>
+        <br>
 
-<div class="layout">
+        ✅ birthday celebrations
 
-<!-- LEFT COLUMN -->
+        <br>
 
-<div>
+        ✅ train appreciation
 
-<div class="box">
-<div class="box">
+        <br>
 
-<div class="box-header">
-Profile Picture
-</div>
+        ✅ girlfriend time
 
-<div class="box-body">
+        <br>
 
-<img
-src="ryley.jpg"
-style="width:100%;border:3px solid #eee;">
+        ✅ good vibes
 
-<p class="scribble">
-look at this guy.
-</p>
+        <br><br>
 
-</div>
+        <iframe
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/playlist/2n6LthS3Q4qpGJdCAnvMnl?utm_source=generator"
+            width="100%"
+            height="352"
+            frameborder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+        </iframe>
 
-</div>
-
-<div class="box-header">
-About Me
-</div>
+    </div>
 
 </div>
+<div class="profile-box">
 
+    <div class="profile-box-header">
 
-<div class="friend">
-🐾 Bluey<div class="box-body">
+        Birthday Cake
 
-nineteen.<br>
-drummer.<br>
-train enthusiast.<br>
-certified cabbage recipient.
+    </div>
 
-<p class="scribble">
-(the height is getting ridiculous.)
-</p>
+    <div class="profile-box-body">
 
-</div>
+        <div id="cakeArea">
 
-</div>
+            <div id="candles">
 
-<div class="box">
+                🕯️🕯️🕯️🕯️🕯️
 
-<div class="box-header">
-Who I'd Like To Meet
-</div>
+            </div>
 
-<div class="box-body">
+            <div id="cake">
 
-★ Chris Van Allsburg<br>
-★ Panache<br>
-★ Kurt Zoebelein
+                🎂
 
-<p class="scribble">
-the only one i didn't have to google.
-love u panache.
-</p>
+            </div>
 
-</div>
+            <br>
 
-</div>
+            <button onclick="blowOutCandles()">
 
-</div>
+                Blow Out Candles
 
-<!-- RIGHT COLUMN -->
+            </button>
 
-<div>
+        </div>
 
-<div id="profile">
+    </div>
+<button onclick="showSecret()">
+💝
+</button>
 
-<div class="topbar">
-RyleySpace.com
-</div>
+<div id="secretMessage"></div>
+</div>        
 
-<div class="page">
-
-<div class="header">
-
-<h1>★ Ryley ★</h1>
-
-<p>
-Mood: all-fire.<br>
-Status: Online<br>
-Last Login: Today<br>
-Currently: thinking about trains
-</p>
+    </div>
 
 </div>
-
-<div class="layout">
-
-<!-- LEFT COLUMN -->
-
-<div>
-
-<div class="box">
-
-<div class="box-header">
-Profile Picture
 </div>
 
-<div class="box-body">
-
-<img
-src="ryley.jpg"
-style="width:100%;border:3px solid #eee;">
-
-<p class="scribble">
-look at this guy.
-</p>
+    </div>
 
 </div>
-
+</div>
+</div>
 </div>
 
-<div class="box">
-
-<div class="box-header">
-About Me
-</div>
-
-<div class="box-body">
-
-nineteen.<br>
-drummer.<br>
-train enthusiast.<br>
-widowdusk enjoyer.<br>
-certified cabbage recipient.
-
-<p class="scribble">
-(the height is getting ridiculous.)
-</p>
-
-<p class="scribble">
-don't let this boost your ego.
-</p>
-
-</div>
-
-</div>
-
-<div class="box">
-
-<div class="box-header">
-Interests
-</div>
-
-<div class="box-body">
-
-Music<br>
-Trains<br>
-Bluey<br>
-Green<br>
-Drums
-
-</div>
-
-</div>
-
-<div class="box">
-
-<div class="box-header">
-Who I'd Like To Meet
-</div>
-
-<div class="box-body">
-
-★ Chris Van Allsburg<br>
-★ Panache<br>
-★ Kurt Zoebelein
-
-<p class="scribble">
-the only one i didn't have to google.
-<br>
-love u panache.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- RIGHT COLUMN -->
-
-<div>
-
-<div class="box">
-
-<div class="box-header">
-Ryley's Top Friends
-</div>
-
-<div class="box-body">
-
-<div class="friends">
-
-<div class="friend">
-💙<br>
-Rosy
-</div>
-
-<div class="friend">
-🚂<br>
-Trains
-</div>
-
-<div class="friend">
-🥁<br>
-Drums
-</div>
-
-<div class="friend">
-🐾<br>
-Bluey
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="box">
-
-<div class="box-header">
-Music
-</div>
-
-<div class="box-body">
-
-Currently Playing:
-
-<br><br>
-
-nineteen more like..
-gay teen hah
-
-<p class="scribble">
-recommended while earning cabbages.
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
 <script>
 
 let attempts = 0;
 
 function login(){
 
-const password =
-document.getElementById('password').value;
+    const password =
+    document.getElementById("password").value;
 
-if(password === 'widowswift'){
+    if(password === "widowswift"){
 
-document.getElementById('login').style.display =
-'none';
+        document.getElementById("birthday-overlay")
+        .style.display = "flex";
 
-document.getElementById('profile').style.display =
-'block';
+        setTimeout(function(){
+
+            document.getElementById("birthday-overlay")
+            .style.display = "none";
+
+            document.getElementById("login")
+            .style.display = "none";
+
+            document.getElementById("profile")
+            .style.display = "block";
+
+        },2000);
+
+    }
+
+    else{
+
+        attempts++;
+
+        document.getElementById("message")
+        .innerText = "Invalid login.";
+
+        if(attempts >= 1){
+
+            document.getElementById("hint")
+            .style.display = "block";
+
+        }
+
+    }
 
 }
-else{
+function searchPage(){
 
-attempts++;
+    const value =
+    document.getElementById("searchInput")
+    .value
+    .toLowerCase();
 
-document.getElementById('message').innerText =
-'invalid login';
+    if(value.includes("about")){
+        location.hash = "about";
+    }
 
-if(attempts >= 1){
+    else if(value.includes("friend")){
+        location.hash = "friends";
+    }
 
-document.getElementById('hint').style.display =
-'block';
+    else if(value.includes("music")){
+        location.hash = "music";
+    }
+
+    else if(value.includes("guest")){
+        location.hash = "guestbook";
+    }
+
+    else if(value.includes("birthday")){
+        location.hash = "birthday";
+    }
+
+}
+function searchPage(){
+
+    const value =
+    document.getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+    if(value.includes("about")){
+
+        location.hash = "about";
+
+    }
+
+    else if(value.includes("friend")){
+
+        location.hash = "friends";
+
+    }
+
+    else if(value.includes("music")){
+
+        location.hash = "music";
+
+    }
+
+    else if(value.includes("guest")){
+
+        location.hash = "guestbook";
+
+    }
+
+    else if(value.includes("birthday")){
+
+        location.hash = "birthday";
+
+    }
+
+}
+
+function blowOutCandles(){
+
+    document.getElementById("candles")
+    .innerHTML = "💨💨💨💨💨";
+
+    document.getElementById("cakeArea")
+    .insertAdjacentHTML(
+        "beforeend",
+        "<br><strong> ᭪༊the birthday fairy has received your wish mwah᭪༊ </strong>"
+    );
+
+}
+function showFriend(friend){
+
+    const box =
+    document.getElementById("friendProfile");
+
+    if(friend === "rosy"){
+
+        box.innerHTML = `
+
+        <h3>💝 rosylynn</h3>
+
+        Relationship:
+        with Ryley
+
+        <br><br>
+
+        Latest Blog Entry
+
+        <br><br>
+
+        happy birthday cutie! 💚
+
+        i hope you have the best day
+        ever and get lots of cake.
+
+        `;
+    }
+
+}
+function showFriend(friend){
+
+    const box =
+    document.getElementById("friendProfile");
+
+    if(friend === "rosy"){
+
+        box.innerHTML = `
+
+        <h3>💝 rosylynn</h3>
+
+        <strong>Latest Blog Entry</strong>
+
+        <br><br>
+
+        <em>December 12, 2026</em>
+
+        <br><br>
+
+        Subject:
+        happy birthday ezra 💚
+
+Nineteen.
+
+it's such a simple number, but somehow getting here feels like so much more than that. i wish i could put into words exactly how much you mean to me, but every time i try, it never feels big enough.
+
+you are so passionate and so wonderful, every day with you feels so special. i know you worry but i have a feeling this year will be your greatest yet. have hope and have faith and know you are loved. you make me so proud every single day. and as long as im alive you'll be loved. 
+
+I hope this year gives you every good thing you deserve. may it be full of music, laughter, south park nights and me. you are the best thing that's ever been mine. i hope you have all the fun, and all the happiness you can handle today and everyday this.
+
+most of all, i hope you know how loved you are.
+
+and for real life?
+
+happy 19th birthday, ryley.
+
+i love you, like all-fire
+ps. i earned the FUCKK out of my cabbage with this one
+        `;
+    }
+
+    else if(friend === "hero"){
+
+        box.innerHTML = `
+
+        <h3>🚂 herokid</h3>
+
+        <strong>Latest Blog Entry</strong>
+
+        <br><br>
+
+        <em>December 12, 2026</em>
+
+        <br><br>
+
+        Subject:
+        Birthday?? What Birthday??
+
+        <br><br>
+
+        it will be a great year, as long as you believe🔔.
+
+        Trains remain cool.
+    
+        Happy Birthday, Ryley.
+
+        `;
+    }
+
+    else if(friend === "bluey"){
+
+        box.innerHTML = `
+
+        <h3>🐾 BlueyH</h3>
+
+        <strong>Latest Blog Entry</strong>
+
+        <br><br>
+
+        <em>December 12, 2026</em>
+
+        <br><br>
+
+        Subject:
+        Best birthday ever!!
+
+        <br><br>
+
+        Happy birthday Ryley! You keepy-uppy my heart!
+
+        🎂🎂🎂🎂🎂
+
+        `;
+    }
+
+    else if(friend === "committee"){
+
+        box.innerHTML = `
+
+        <h3>🎂 Birthday Committee</h3>
+
+        <strong>Latest Blog Entry</strong>
+
+        <br><br>
+
+        <em>December 12, 2026</em>
+
+        <br><br>
+
+        Subject:
+        age 19 deployment complete.
+
+        <br><br>
+
+        congratulations.
+
+        version 19.0 of Ryley has been successfully installed.
+
+        =
+
+        `;
+    }
+function showSecret(){
+
+    document.getElementById("secretMessage")
+    .innerHTML =
+    "i love you more every day 💚";
 
 }
 
 }
+function reasonGenerator(){
+
+const reasons = [
+
+"he knows the coolest facts 🚂",
+
+"he's the best drummer ever 🎵",
+
+"he's a million feet tall 💚",
+
+"he lowk kinda funny",
+
+"he's my favorite person 🎂"
+
+];
+
+document.getElementById("reasonBox")
+.innerHTML =
+reasons[Math.floor(Math.random()*reasons.length)];
 
 }
-
 </script>
 
 </body>
